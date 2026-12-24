@@ -111,4 +111,10 @@ class IdnaTest extends \PHPUnit\Framework\TestCase
             ),
         );
     }
+
+    public function testEncodeWithoutDomain()
+    {
+        $this->assertSame('', Horde_Idna::encode(''));
+        $this->assertSame('', Horde_Idna::encode(null));
+    }
 }
